@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sustentación ACA 3 - Innovación ERP</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --bg-main: #090d16;
+            --bg-card: rgba(17, 24, 39, 0.7);
+            --border-glow: rgba(14, 165, 233, 0.15);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-cyan: #38bdf8;
+            --accent-blue: #2563eb;
+            --accent-gold: #fbbf24; 
+            --accent-green: #34d399;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            overflow: hidden;
+            height: 100vh;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(37, 99, 235, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(14, 165, 233, 0.1) 0%, transparent 50%);
+        }
+
+        .slide-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slide {
+            position: absolute;
+            width: 90%;
+            max-width: 1400px;
+            height: 85vh;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px) scale(0.98);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide.active { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+
+        .slide-header { margin-bottom: 2.5rem; position: relative; }
+        .slide-header .tag { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--accent-cyan); font-weight: 700; margin-bottom: 0.8rem; display: block; }
+        h1 { font-size: 3.5rem; font-weight: 700; line-height: 1.15; background: linear-gradient(135deg, #ffffff 40%, #93c5fd 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 1rem;}
+        h2 { font-size: 2.8rem; font-weight: 700; color: #ffffff; letter-spacing: -0.02em; }
+        p.subtitle { font-size: 1.4rem; color: var(--text-secondary); font-weight: 300; max-width: 800px; }
+
+        .content-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: start; }
+        .content-layout.equal { grid-template-columns: 1fr 1fr; }
+
+        .showcase-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glow);
+            border-radius: 16px;
+            padding: 2.5rem;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+            position: relative;
+        }
+
+        .feature-list { list-style: none; margin-bottom: 1.5rem; }
+        .feature-list li { position: relative; padding-left: 2rem; margin-bottom: 1.5rem; font-size: 1.15rem; line-height: 1.6; color: #cbd5e1; }
+        .feature-list li::before { content: "—"; position: absolute; left: 0; color: var(--accent-cyan); font-weight: bold; }
+        .feature-list li strong { color: #ffffff; font-weight: 600; }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .btn-interactive {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .btn-autor { border-color: var(--accent-gold); color: var(--accent-gold); background: rgba(251, 191, 36, 0.05); }
+        .btn-autor:hover { background: rgba(251, 191, 36, 0.15); transform: translateY(-2px); box-shadow: 0 0 15px rgba(251, 191, 36, 0.3); }
+        
+        .btn-ejemplo { border-color: var(--accent-green); color: var(--accent-green); background: rgba(52, 211, 153, 0.05); }
+        .btn-ejemplo:hover { background: rgba(52, 211, 153, 0.15); transform: translateY(-2px); box-shadow: 0 0 15px rgba(52, 211, 153, 0.3); }
+
+        .btn-web { border-color: var(--accent-cyan); color: var(--accent-cyan); background: rgba(56, 189, 248, 0.05); }
+        .btn-web:hover { background: rgba(56, 189, 248, 0.15); transform: translateY(-2px); box-shadow: 0 0 15px rgba(56, 189, 248, 0.3); }
+
+        #global-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(4, 7, 13, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        #global-overlay.active { opacity: 1; visibility: visible; }
+
+        .overlay-card {
+            background: #0f172a;
+            border: 1px solid var(--accent-cyan);
+            border-radius: 16px;
+            padding: 3rem;
+            width: 90%;
+            max-width: 900px;
+            position: relative;
+            transform: scale(0.95);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        #global-overlay.active .overlay-card { transform: scale(1); }
+
+        .close-btn { position: absolute; top: 1.5rem; right: 1.5rem; background: none; border: none; color: #64748b; font-size: 2.5rem; cursor: pointer; transition: color 0.3s; }
+        .close-btn:hover { color: #fff; }
+
+        #overlay-tag { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem; font-weight: 700; }
+        #overlay-title { font-size: 2.2rem; color: #fff; margin-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 1rem;}
+        #overlay-body { font-size: 1.2rem; color: #cbd5e1; line-height: 1.8; margin-bottom: 2rem; }
+        
+        .apa-reference { background: rgba(0,0,0,0.3); padding: 1.5rem; border-radius: 8px; border-left: 4px solid var(--accent-gold); margin-bottom: 1.5rem; }
+        .apa-text { font-size: 1.05rem; font-family: 'Times New Roman', serif; color: #e2e8f0; margin-bottom: 1rem; padding-left: 2rem; text-indent: -2rem; }
+        .apa-justification { font-size: 1.05rem; color: #94a3b8; line-height: 1.6; }
+
+        .nav-controls { position: absolute; bottom: 2rem; right: 4rem; display: flex; gap: 1.5rem; align-items: center; z-index: 100; }
+        .nav-btn { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: #fff; width: 60px; height: 60px; border-radius: 50%; cursor: pointer; font-size: 1.5rem; transition: all 0.3s; }
+        .nav-btn:hover { background: var(--accent-blue); transform: scale(1.1); }
+        .slide-counter { font-size: 1.1rem; color: var(--text-secondary); font-weight: 600; }
+        
+        .narrative-note { display: inline-block; margin-top: 2rem; padding: 1rem; background: rgba(56, 189, 248, 0.1); border-left: 4px solid var(--accent-cyan); color: var(--accent-cyan); font-weight: 500; font-size: 1.1rem;}
+    </style>
+</head>
+<body>
+
+<!-- OVERLAY GLOBAL CON ESTRUCTURA APA 7 Y JUSTIFICACIONES -->
+<div id="global-overlay">
+    <div class="overlay-card">
+        <button class="close-btn" onclick="closeOverlay()">&times;</button>
+        <div id="overlay-tag" style="color: var(--accent-gold);">Categoría</div>
+        <h3 id="overlay-title">Título</h3>
+        <div id="overlay-body">Contenido Principal...</div>
+        
+        <div id="overlay-apa-container" style="display: none;">
+            <h4 style="color: #fff; margin-bottom: 1rem; font-size: 1.3rem;">Referencia Bibliográfica (APA 7.ª Edición) y Justificación</h4>
+            <div class="apa-reference">
+                <div id="overlay-apa-text" class="apa-text">Referencia...</div>
+                <div id="overlay-apa-justification" class="apa-justification"><strong>¿Por qué se cita aquí?:</strong> Justificación...</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container">
+    
+    <!-- SLIDE 1: PORTADA -->
+    <div class="slide active">
+        <div class="slide-header">
+            <span class="tag">ACA 3 - Proyecto de Fin de Módulo</span>
+            <h1>Sustentación Tecnológica:<br>Estrategia de Difusión ERP Gubernamental</h1>
+            <p class="subtitle">Modernización, Integración Analítica y Trazabilidad en la Secretaría de Desarrollo Económico y Competitividad del Cauca</p>
+        </div>
+        
+        <div style="border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 2rem; margin-top: 4rem; display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem 4rem;">
+            <div>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 0.6rem; font-weight: 600;">ESPECIALISTAS</p>
+                <p style="font-size: 1.45rem; font-weight: 600; color: #fff; margin-bottom: 0.3rem;">Julio César Pineda Mora</p>
+                <p style="font-size: 1.45rem; font-weight: 600; color: #fff; margin-bottom: 2rem;">Bryan David Quimbayo Rodriguez</p>
+                
+                <p style="color: var(--text-secondary); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 0.6rem; font-weight: 600;">INSTITUCIÓN</p>
+                <p style="font-size: 1.45rem; font-weight: 600; color: #fff;">Corporación Unificada Nacional (CUN)</p>
+            </div>
+            <div>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 0.6rem; font-weight: 600;">DOCENTE DE CÁTEDRA</p>
+                <p style="font-size: 1.45rem; font-weight: 600; color: #fff; margin-bottom: 4.4rem;">John Jairo Arias Gómez</p>
+                
+                <p style="color: var(--text-secondary); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 0.6rem; font-weight: 600;">VIGENCIA</p>
+                <p style="font-size: 1.45rem; font-weight: 600; color: #fff;">Mayo, 2026</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 2: DIAGNÓSTICO -->
+    <div class="slide">
+        <div class="slide-header">
+            <span class="tag">01 / Diagnóstico Territorial y Estructural</span>
+            <h2>La Crisis de los Silos de Datos y la Amnesia Institucional</h2>
+        </div>
+        <div class="content-layout">
+            <div class="showcase-box">
+                <ul class="feature-list">
+                    <li><strong>Fragmentación Documental:</strong> Gestión manual de bases de datos locales desarticuladas, generando inconsistencias entre contratistas.</li>
+                    <li><strong>Pérdida de Trazabilidad:</strong> La rotación de personal (Amnesia Institucional) elimina el historial técnico de los proyectos.</li>
+                    <li><strong>Escalabilidad Nula:</strong> Imposibilidad de cruzar componentes transversales sin intervención manual exhaustiva.</li>
+                </ul>
+                <div class="action-buttons">
+                    <button class="btn-interactive btn-autor" onclick="triggerAction('autor_davenport', 'Fundamento Teórico', 'El Paradigma del ERP frente a los Silos', 'El problema que identificamos en la Gobernación no es exclusivo de nuestra entidad. Es un fenómeno documentado en la gestión organizacional donde los departamentos operan como islas. La necesidad de unificar la información es el primer paso hacia la madurez digital.', 'Davenport, T. H. (1998)')">✦ Teoría: Silos de Datos</button>
+                    
+                    <button class="btn-interactive btn-ejemplo" onclick="triggerAction('ejemplo_silos', 'Ejemplo Operativo (Proyecto 1)', 'Cruce de Componentes YDH', 'En la práctica, esto se traduce en la imposibilidad técnica de hacer un seguimiento eficiente a las bases de datos de beneficiarios. Actualmente, coordinar los frentes de trabajo requiere consolidar decenas de matrices en Excel enviadas por correo electrónico.', 'Gobernación del Cauca')">💡 Ver Ejemplo Operativo</button>
+                </div>
+            </div>
+            <div>
+                <p style="font-size: 1.3rem; color: var(--text-secondary); line-height: 1.8;">
+                    La administración pública actual exige inmediatez. El control manual sobre <span style="color:white; font-weight:600;">más de 6,070 beneficiarios en 39 municipios</span> expone a la entidad a hallazgos disciplinarios por tiempos de respuesta ineficientes.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3: LA INNOVACIÓN -->
+    <div class="slide">
+        <div class="slide-header">
+            <span class="tag">02 / Arquitectura de la Solución</span>
+            <h2>Sistema ERP: Única Fuente de Verdad (SSOT)</h2>
+        </div>
+        <div class="content-layout equal">
+            <div class="showcase-box">
+                <ul class="feature-list">
+                    <li><strong>Despliegue Web Centralizado:</strong> Eliminación definitiva de archivos locales. Arquitectura basada en la nube.</li>
+                    <li><strong>Principio SSOT:</strong> Todos los actores leen y escriben sobre la misma estructura de datos en tiempo real.</li>
+                    <li><strong>Automatización de Anexos:</strong> Generación estructurada de reportes y numeración de imágenes para contratistas.</li>
+                </ul>
+                <div class="action-buttons">
+                    <button class="btn-interactive btn-autor" onclick="triggerAction('autor_pineda_ssot', 'Arquitectura SSOT', 'Single Source of Truth', 'La implementación de una base de datos relacional central elimina la duplicidad. Si el componente de fomento económico actualiza un estado, el dashboard general lo refleja al segundo.', 'Diseño Arquitectónico')">✦ Arquitectura del Proyecto</button>
+                </div>
+            </div>
+            <div class="showcase-box">
+                <ul class="feature-list">
+                    <li><strong>Analítica Avanzada:</strong> Dashboards gerenciales integrados con librerías como Chart.js.</li>
+                    <li><strong>GIS Ligeros Integrados:</strong> Mapeo territorial mediante Leaflet para auditoría visual inmediata.</li>
+                </ul>
+                <div class="action-buttons">
+                    <button class="btn-interactive btn-ejemplo" onclick="triggerAction('ejemplo_gis', 'Impacto Analítico', 'Mapas de Calor y Dashboards', 'Al transformar gigabytes de texto plano en componentes visuales interactivos, la gerencia puede evaluar la distribución del presupuesto y la ejecución por municipios sin abrir un solo Excel.', 'Módulo de Analítica y GIS')">💡 Ver Módulos de Impacto</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 4: INICIACIÓN -->
+    <div class="slide">
+        <div class="slide-header">
+            <span class="tag">03 / Modelo de Difusión Tecnológica</span>
+            <h2>Etapa 1: Iniciación y Decisión Estratégica</h2>
+        </div>
+        <div class="content-layout">
+            <div class="showcase-box">
+                <ul class="feature-list">
+                    <li><strong>Reconocimiento del Problema (Need-pull):</strong> La ineficiencia operativa impulsó la necesidad de modernización. No fue una imposición tecnológica, fue una urgencia administrativa.</li>
+                    <li><strong>Evaluación de Viabilidad:</strong> Determinación de requerimientos técnicos (React, PHP, bases de datos relacionales).</li>
+                    <li><strong>Valoración de Inversión:</strong> Esfuerzo intelectual y de desarrollo estimado en $17.270.000 COP, siguiendo el ciclo formal SDLC.</li>
+                </ul>
+                <div class="action-buttons">
+                    <button class="btn-interactive btn-autor" onclick="triggerAction('autor_ochoa', 'Marco Metodológico', 'Difusión de Innovaciones TIC', 'Adoptar software en el sector público requiere un marco estructurado. Esta fase de iniciación determina si el proyecto sobrevive o muere antes de nacer.', 'Ochoa Urrego & Peña Reyes (2015)')">✦ Justificación del Modelo</button>
+                </div>
+            </div>
+            <div>
+                <span class="narrative-note">🎙️ Espacio designado para demostrar el acceso al sistema real (Login y estructura inicial).</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 5: IMPLEMENTACIÓN -->
+    <div class="slide">
+        <div class="slide-header">
+            <span class="tag">04 / Modelo de Difusión Tecnológica</span>
+            <h2>Etapa 2: Implementación, Adaptación y UX</h2>
+        </div>
+        <div class="content-layout">
+            <div class="showcase-box">
+                <ul class="feature-list">
+                    <li><strong>Capacitación Sociopolítica:</strong> Despliegue guiado para 22 actores clave, mitigando el rechazo tecnológico.</li>
+                    <li><strong>Reducción de Carga Cognitiva:</strong> Diseño de interfaces amigables, superando la complejidad visual del Excel.</li>
+                    <li><strong>Validación Operativa (UAT):</strong> Pruebas de aceptación enfocadas en la usabilidad del sistema para perfiles no técnicos.</li>
+                </ul>
+                <div class="action-buttons">
+                    <button class="btn-interactive btn-autor" onclick="triggerAction('autor_utaut', 'Teoría de Aceptación', 'Modelo UTAUT (Expectativa de Esfuerzo)', 'La mejor herramienta técnica fracasa si el usuario final la rechaza. La reducción del esfuerzo percibido fue nuestra prioridad arquitectónica para asegurar la adopción.', 'Venkatesh et al. (2003)')">✦ Teoría UTAUT</button>
+
+                    <button class="btn-interactive btn-ejemplo" onclick="triggerAction('ejemplo_ux', 'Experiencia de Usuario', 'Automatización de Flujos de Trabajo', 'Programamos rutinas que evitan que el usuario digite información repetitiva. Por ejemplo, al seleccionar un municipio, el sistema carga automáticamente la subregión y el código DANE correspondiente.', 'UX en Plataforma')">💡 Ejemplo de Automatización</button>
+                </div>
+            </div>
+             <div>
+                <span class="narrative-note">🎙️ Espacio designado para navegar por los formularios y flujos de pre-diligenciamiento del sistema.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 6: USO Y APROPIACIÓN (ACTUALIZADA) -->
+    <div class="slide">
+        <div class="slide-header">
+            <span class="tag">05 / Modelo de Difusión Tecnológica</span>
+            <h2>Etapa 3: Uso (Rutinización y Apropiación)</h2>
+        </div>
+        <div class="content-layout">
+            <div class="showcase-box">
+                <ul class="feature-list">
+                    <li><strong>Fase 6 - Rutinización:</strong> Integración de los 13 macro-proyectos. Los procesos de reporte financiero MGA, georreferenciación y ejecución presupuestal se realizan exclusivamente en la plataforma.</li>
+                    <li><strong>Cumplimiento Normativo:</strong> Se consolida la política de “cero papel” y se eliminan los silos de información.</li>
+                    <li><strong>Fase 7 - Apropiación:</strong> Los usuarios internalizan la tecnología. La alta dirección emplea el sistema para la toma de decisiones basada en analítica en tiempo real, fortaleciendo la gestión pública.</li>
+                </ul>
+                <div class="action-buttons">
+                    <button class="btn-interactive btn-autor" onclick="triggerAction('autor_sommerville', 'Ingeniería de Software', 'Dependabilidad y Evolución del Sistema', 'La rutinización y el uso continuo en las operaciones diarias se respaldan en los principios de dependabilidad. El sistema se vuelve confiable para la institución pública a largo plazo, evitando el retorno al papel.', 'Sommerville (2015)')">✦ Teoría: Evolución y Confiabilidad</button>
+                    
+                    <button class="btn-interactive btn-web" onclick="triggerAction('ejemplo_uso_real', 'Demostración en Vivo', 'Navegación Web Interactiva', 'Veamos cómo se traduce esta rutinización en la plataforma web real. Observaremos los tableros de control y mapas geográficos donde los datos se integran sin papel.', 'Plataforma Web Gubernamental')">💻 Acceder al Sistema Web</button>
+                </div>
+            </div>
+            <div>
+                 <span class="narrative-note">🎙️ Espacio designado para ingresar a la plataforma web y exhibir la apropiación gerencial mediante la navegación en los mapas geográficos y dashboards de Chart.js.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 7: CONCLUSIONES (NUEVA) -->
+    <div class="slide">
+        <div class="slide-header">
+            <span class="tag">06 / Cierre y Resultados</span>
+            <h2>Conclusiones de la Implementación</h2>
+        </div>
+        <div class="content-layout equal">
+            <div class="showcase-box">
+                <ul class="feature-list">
+                    <li><strong>Visión holística de la implementación:</strong> La implementación del ERP no es solo un proceso técnico, sino una transformación organizacional integral que implica cambios culturales y operativos.</li>
+                    <li><strong>Mitigación de riesgos organizacionales:</strong> El diseño centrado en el usuario, con interfaces responsivas y automatización de procesos, reduce la carga cognitiva y facilita la adopción del sistema.</li>
+                </ul>
+                <div class="action-buttons">
+                    <button class="btn-interactive btn-autor" onclick="triggerAction('autor_pressman', 'Ingeniería de Software y Gestión', 'Mitigación de Riesgos a través del UX', 'El enfoque centrado en el usuario y la automatización para reducir la carga cognitiva se fundamentan en las prácticas ágiles y de diseño integral de la ingeniería de software.', 'Pressman & Maxim (2020)')">✦ Teoría: Diseño y Mitigación</button>
+                </div>
+            </div>
+            <div class="showcase-box">
+                <ul class="feature-list">
+                    <li><strong>Generación de valor público:</strong> El sistema elimina la amnesia institucional y fortalece la toma de decisiones basada en datos, contribuyendo a la transparencia y eficiencia del gobierno electrónico.</li>
+                </ul>
+                <div class="action-buttons">
+                    <button class="btn-interactive btn-ejemplo" onclick="triggerAction('ejemplo_conclusiones', 'Valor Público', 'Impacto Institucional Sostenible', 'Más allá de la eficiencia tecnológica, el verdadero éxito radica en asegurar la memoria de la entidad. El conocimiento ya no depende de la permanencia de un individuo, sino que reside en la estructura institucional.', 'Conclusión Estructural')">💡 Ver Impacto Institucional</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Navegación -->
+<div class="nav-controls">
+    <button class="nav-btn" onclick="navSlide(-1)">←</button>
+    <span class="slide-counter" id="counter">1 / 7</span>
+    <button class="nav-btn" onclick="navSlide(1)">→</button>
+</div>
+
+<script>
+    /* =================================================================
+       BASE DE DATOS DE GUIONES HUMANIZADOS PARA 12-15 MINUTOS DE EXPOSICIÓN
+       ================================================================= */
+    const guionesBase = [
+        // Slide 1: Portada
+        `¡Hola a todos, muy buenos días/tardes! Es un gusto saludarlos. Mi nombre es Julio César Pineda Mora, y junto a mi compañero investigador Bryan David Quimbayo Rodriguez, vamos a presentar la sustentación tecnológica de nuestro ACA número 3.\n\nHoy no venimos simplemente a mostrar un software o unas líneas de código. Venimos a hablar de un cambio estructural. Vamos a explicarles paso a paso cómo la estrategia de implementación de un sistema ERP —un sistema de planificación de recursos empresariales— está transformando por completo la manera en que la Secretaría de Desarrollo Económico y Competitividad del departamento del Cauca gestiona, analiza y protege su información más crítica.`,
+        
+        // Slide 2: Diagnóstico
+        `Para comprender la magnitud de la solución que desarrollamos, primero tenemos que ser honestos sobre el diagnóstico territorial y estructural. ¿A qué nos enfrentábamos en la Gobernación?\n\nEl problema principal radicaba en los 'Silos de Datos'. Es decir, la gestión documental estaba fragmentada. Cada contratista manejaba su propio Excel. Esto genera 'Amnesia Institucional': si el profesional se va, el conocimiento técnico se pierde.\n\nNo había trazabilidad. Imaginen controlar manualmente más de 6,070 beneficiarios en 39 municipios. Esto expone a la entidad a cuellos de botella y hallazgos disciplinarios.`,
+        
+        // Slide 3: Innovación
+        `Frente a este escenario, nuestra propuesta fue diseñar un Sistema ERP centralizado. La columna vertebral de esta arquitectura es el principio 'SSOT' o Única Fuente de Verdad.\n\nEliminamos de raíz los archivos sueltos. Todos los actores leen y escriben en la misma base de datos en tiempo real. Incorporamos módulos de generación estructurada para anexos e imágenes numeradas automáticamente para contratistas.\n\nPero el verdadero poder radica en la Analítica y el Sistema de Información Geográfica (GIS) con librerías como Leaflet. Dejamos atrás el Excel para ver el departamento mapeado en tiempo real.`,
+        
+        // Slide 4: Iniciación
+        `¿Cómo se lleva este proyecto a una entidad pública sin que fracase? Nos basamos en un modelo de difusión tecnológica.\n\nLa primera etapa es la Iniciación. El reconocimiento del problema nació de un 'Need-pull', una urgencia administrativa. Determinamos la viabilidad técnica y estimamos el esfuerzo en más de 17 millones de pesos, sentando las bases del desarrollo.\n\n👉 *** AHORA, ABRE TU SISTEMA Y MUESTRA LA PANTALLA DE LOGIN ***`,
+        
+        // Slide 5: Implementación
+        `La segunda etapa, la Implementación, es crítica. Nos enfrentamos al factor humano. Lograr que 22 actores adopten la plataforma sin resistencia.\n\nNuestro enfoque fue la 'Reducción de la Carga Cognitiva'. Si el sistema era pesado, iban a rechazarlo. Diseñamos flujos limpios y automatizamos llenados (UX) para asegurar la adopción (UTAUT).\n\n👉 *** AHORA, MUESTRA CÓMO FUNCIONA UN FORMULARIO Y SUS FLUJOS DE PRE-DILIGENCIAMIENTO ***`,
+        
+        // Slide 6: Uso y Apropiación (ACTUALIZADA)
+        `Llegamos a la tercera y última etapa del modelo de difusión: El Uso. Esta etapa se consolida en dos fases vitales. Primero, la Fase de Rutinización, donde logramos integrar de forma transversal los 13 macro-proyectos. Los reportes financieros MGA y la georreferenciación ahora se hacen exclusivamente en la plataforma, logrando el cumplimiento de 'Cero Papel' y eliminando los silos de información.\n\nY segundo, la cúspide del modelo: la Fase de Apropiación. Aquí el sistema deja de ser una obligación y se vuelve estratégico. La alta dirección internaliza la tecnología y la emplea en tiempo real para tomar decisiones basadas en analítica.\n\n👉 *** AHORA, DA CLIC EN 'ACCEDER AL SISTEMA WEB' Y MUESTRA LOS DASHBOARDS Y MAPAS ***`,
+        
+        // Slide 7: Conclusiones (NUEVA)
+        `Para concluir nuestra sustentación, queremos destacar tres pilares fundamentales que nos deja esta investigación y desarrollo. Primero, mantuvimos una visión holística: la implementación del ERP superó la barrera del simple código para convertirse en una transformación organizacional y cultural integral dentro de la Secretaría.\n\nSegundo, logramos una mitigación efectiva de los riesgos de rechazo mediante un diseño responsivo y centrado en el usuario, reduciendo su carga cognitiva. Y tercero, quizás el más importante, la generación de valor público: logramos erradicar la amnesia institucional y fortalecimos el gobierno electrónico garantizando transparencia y eficiencia en el manejo de los datos. Muchísimas gracias por su atención.`
+    ];
+
+    const guionesReactivos = {
+        'autor_davenport': {
+            texto: `Como venimos mencionando, el caos de los archivos locales es un problema teórico y práctico. En este punto, es crucial citar a Thomas Davenport, quien en 1998 definió las bases de los sistemas empresariales modernos. Su teoría justifica exactamente por qué necesitábamos erradicar las hojas de cálculo individuales en la Gobernación.`,
+            apa: `Davenport, T. H. (1998). Putting the enterprise into the enterprise system. Harvard Business Review, 76(4), 121-131.`,
+            justificacion: `Se menciona en el diagnóstico porque Davenport es el pionero en identificar los "silos de datos".`
+        },
+        'ejemplo_silos': {
+            texto: `Llevemos esto a un caso real. Históricamente, manejábamos el componente de "Fomento Económico". Imaginen tener que cruzar manualmente sus bases de datos con las de la dimensión YDH (Desarrollo Humano). Hacer esto para miles de usuarios es un trabajo titánico propenso a errores que el sistema viene a solucionar.`,
+            apa: `Gobernación del Cauca (2026). Análisis de requerimientos internos.`,
+            justificacion: `Caso de estudio práctico para aterrizar el problema de la fragmentación de la información.`
+        },
+        'autor_pineda_ssot': {
+            texto: `A nivel de arquitectura, determinamos que la única forma de garantizar la integridad referencial era aplicando el modelo SSOT (Single Source of Truth), asegurando que el dato nace, se transforma y se consulta sin duplicados en nuestro ERP.`,
+            apa: `Implementación arquitectónica de base de datos relacional (2026).`,
+            justificacion: `Fundamento técnico sobre el cual se eliminan las redundancias en los sistemas transaccionales.`
+        },
+        'ejemplo_gis': {
+            texto: `Como ejemplo del poder analítico del ERP: el sistema toma las coordenadas geográficas de los proyectos, y mediante la librería Leaflet, renderiza mapas interactivos al instante. Un gerente no lee coordenadas en texto plano; ve la intervención social en un mapa de calor dinámico.`,
+            apa: `Módulo Analítico y GIS. Desarrollo de software interno.`,
+            justificacion: `Demostración empírica de cómo la interfaz visual optimiza la comprensión de los datos.`
+        },
+        'autor_ochoa': {
+            texto: `Para que esta transición fuera ordenada, nos apoyamos en Ochoa Urrego y Peña Reyes (2015). Su marco explica que las innovaciones exitosas nacen de un "Need-pull" (necesidad del entorno). Ellos nos dieron la ruta académica para justificar las fases de este proyecto en el sector público.`,
+            apa: `Ochoa Urrego, R. L., & Peña Reyes, J. I. (2015). Modelo unificado de la difusión de innovaciones basadas en TIC. Revista de Economía & Administración, 12(1), 95–111.`,
+            justificacion: `Ochoa y Peña son el ancla metodológica que fundamenta las etapas de iniciación, implementación y uso de la innovación.`
+        },
+        'autor_utaut': {
+            texto: `Integramos la teoría UTAUT de Venkatesh (2003). Su modelo demuestra que la 'Expectativa de Esfuerzo' define el éxito del software. Basados en él, diseñamos una interfaz que no intimide al usuario, garantizando su adopción en la organización.`,
+            apa: `Venkatesh, V., et al. (2003). User acceptance of information technology. MIS Quarterly, 27(3), 425-478.`,
+            justificacion: `Venkatesh aporta rigor científico a las decisiones de Experiencia de Usuario (UX) frente a la resistencia al cambio.`
+        },
+        'ejemplo_ux': {
+            texto: `Para materializar esta reducción de esfuerzo, programamos 'Flujos de Pre-diligenciamiento'. Si seleccionan un municipio, el sistema ya sabe la subregión y automatiza el relleno, convirtiendo al software en un asistente proactivo, no en una carga administrativa adicional.`,
+            apa: `Validación Operativa (UAT) y flujos de usabilidad.`,
+            justificacion: `Ejemplo concreto de cómo el diseño de software reduce la 'Expectativa de Esfuerzo' en la práctica.`
+        },
+        'autor_sommerville': {
+            texto: `Para asegurar que el sistema llegue a la fase de rutinización y no sea abandonado, aplicamos los conceptos de Sommerville sobre la evolución y la dependabilidad del software. En el sector público, un sistema debe ser altamente confiable y capaz de evolucionar con la normativa; de lo contrario, la institución inevitablemente volverá al papel.`,
+            apa: `Sommerville, I. (2015). Software engineering (10ª ed.). Pearson.`,
+            justificacion: `Se cita a Sommerville para fundamentar que la institucionalización (rutinización) requiere que el software sea robusto, confiable (dependable) y adaptable al entorno organizacional a largo plazo.`
+        },
+        'ejemplo_uso_real': {
+            texto: `Para ilustrar verdaderamente esta fase de uso y apropiación, vamos a dejar la teoría por un momento e ingresar directamente a la plataforma web. Veremos cómo un directivo consulta los tableros analíticos y los mapas en tiempo real, demostrando la verdadera rutinización del ERP en el flujo de trabajo diario.`,
+            apa: `Demostración Funcional en Entorno Web (2026).`,
+            justificacion: `Espacio de transición hacia la demostración práctica del software en vivo.`
+        },
+        'autor_pressman': {
+            texto: `Nuestras conclusiones sobre la mitigación de riesgos organizacionales no son supuestos empíricos. Nos basamos en Pressman y Maxim, quienes establecen de forma clara que un enfoque de ingeniería de software centrado en el usuario (UX) es vital. Construir una interfaz responsiva y automatizar procesos no es un lujo estético, es la estrategia técnica comprobada para garantizar la adopción.`,
+            apa: `Pressman, R. S., & Maxim, B. R. (2020). Software engineering: A practitioner’s approach (9ª ed.). McGraw-Hill Education.`,
+            justificacion: `Pressman y Maxim justifican que las metodologías prácticas de diseño centrado en el usuario son esenciales para asegurar que la implementación técnica supere la barrera de adopción y mitigue el riesgo de rechazo.`
+        },
+        'ejemplo_conclusiones': {
+            texto: `A modo de síntesis, el valor público de esta herramienta radica en blindar a la institución. Un contratista puede terminar su labor, pero mediante este ERP, todo su trabajo y análisis quedan resguardados en la memoria institucional de la Gobernación del Cauca. La tecnología al servicio de la transparencia gubernamental.`,
+            apa: `Evaluación de Impacto en la Administración Pública (2026).`,
+            justificacion: `Se resalta el beneficio estructural directo de la implementación de tecnología en el modelo de gobierno electrónico.`
+        }
+    };
+
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+
+    function navSlide(dir) {
+        slides[currentSlide].classList.remove('active');
+        currentSlide = (currentSlide + dir + slides.length) % slides.length;
+        slides[currentSlide].classList.add('active');
+        document.getElementById('counter').innerText = `${currentSlide + 1} / ${slides.length}`;
+        
+        console.clear();
+        console.log(`%c📝 GUION PRINCIPAL [MODO EXTENDIDO 12-15 MIN] - DIAPOSITIVA ${currentSlide + 1}`, "background: #2563eb; color: white; padding: 6px; border-radius: 4px; font-size: 15px; font-weight: bold;");
+        console.log(`%c${guionesBase[currentSlide]}`, "color: #e2e8f0; font-size: 15px; line-height: 1.7; padding: 12px; font-family: 'Segoe UI', sans-serif;");
+    }
+
+    function triggerAction(actionKey, tag, title, content, source) {
+        document.getElementById('overlay-tag').innerText = tag;
+        document.getElementById('overlay-title').innerText = title;
+        document.getElementById('overlay-body').innerText = content;
+        
+        if(tag.includes('Demostración') || tag.includes('Web')) {
+            document.getElementById('overlay-tag').style.color = 'var(--accent-cyan)';
+        } else if(tag.includes('Ejemplo') || tag.includes('Valor Público')) {
+            document.getElementById('overlay-tag').style.color = 'var(--accent-green)';
+        } else {
+            document.getElementById('overlay-tag').style.color = 'var(--accent-gold)';
+        }
+
+        const apaData = guionesReactivos[actionKey];
+        const apaContainer = document.getElementById('overlay-apa-container');
+        if (apaData && apaData.apa) {
+            document.getElementById('overlay-apa-text').innerText = apaData.apa;
+            document.getElementById('overlay-apa-justification').innerHTML = `<strong>¿Por qué se cita aquí?:</strong> ${apaData.justificacion}`;
+            apaContainer.style.display = 'block';
+        } else {
+            apaContainer.style.display = 'none';
+        }
+
+        document.getElementById('global-overlay').classList.add('active');
+
+        console.clear();
+        console.log(`%c🎙️ DI EN VOZ ALTA (Complemento Detallado y Argumentado)`, "background: #10b981; color: white; padding: 6px; border-radius: 4px; font-size: 15px; font-weight: bold;");
+        console.log(`%c"${apaData.texto}"`, "color: #fbbf24; font-size: 16px; font-style: italic; line-height: 1.7; padding: 18px; border-left: 5px solid #10b981; background: #0f172a; font-family: 'Segoe UI', sans-serif;");
+        console.log(`%c📚 RECUERDA: La justificación técnica y la cita en formato APA 7 ya están visibles en la pantalla principal para el evaluador.`, "color: #38bdf8; font-size: 13px; margin-top: 10px; font-weight: bold;");
+        console.log(`%c(Presiona 'Cerrar' o la 'X' en la pantalla para volver al guion principal)`, "color: #64748b; font-size: 13px; margin-top: 10px;");
+    }
+
+    function closeOverlay() {
+        document.getElementById('global-overlay').classList.remove('active');
+        console.clear();
+        console.log(`%c📝 CONTINÚA CON EL GUION PRINCIPAL - DIAPOSITIVA ${currentSlide + 1}`, "background: #2563eb; color: white; padding: 6px; border-radius: 4px; font-size: 15px; font-weight: bold;");
+        console.log(`%c${guionesBase[currentSlide]}`, "color: #e2e8f0; font-size: 15px; line-height: 1.7; padding: 12px; font-family: 'Segoe UI', sans-serif;");
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') navSlide(1);
+        if (e.key === 'ArrowLeft') navSlide(-1);
+        if (e.key === 'Escape') closeOverlay();
+    });
+
+    window.onload = () => { navSlide(0); };
+</script>
+</body>
+</html>
